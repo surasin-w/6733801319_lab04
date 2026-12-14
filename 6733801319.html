@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Surasin - My Profile</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f7f5;
+            font-family: Arial, sans-serif;
+            transition: 0.4s;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #198754;
+        }
+
+        /* Profile Header */
+        .hero {
+            background: linear-gradient(135deg, #198754, #65b891);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 15px;
+        }
+
+        .profile-img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+        }
+
+        .section-title {
+            color: #198754;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px #ddd;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .my-table {
+            background-color: white;
+        }
+
+        button {
+            margin: 5px;
+        }
+
+        #clock {
+            color: #198754;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        #map {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 15px;
+        }
+
+        footer {
+            background-color: #198754;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        /* Dark Mode */
+        .dark-mode {
+            background-color: #222;
+            color: white;
+        }
+
+        .dark-mode .card {
+            background-color: #333;
+            color: white;
+        }
+
+        .dark-mode .section-title {
+            color: lightgreen;
+        }
+
+        .dark-mode .table {
+            --bs-table-bg: #333;
+            --bs-table-color: white;
+            --bs-table-border-color: #666;
+        }
+
+        .dark-mode #clock {
+            color: lightgreen;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#">SURASIN</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#profile">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#favorite">Favorite</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#student">Student</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#location">Location</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<!-- Profile Header -->
+<div class="container mt-4" id="profile">
+
+    <div class="hero">
+
+        <h1 class="fw-bold">SURASIN WILAIJINDAPORN</h1>
+
+        <p class="lead">Welcome to My Personal Website</p>
+
+        <a href="cat.jpg"
+           target="_blank">
+            <img src="cat.jpg" alt="My Cat" class="profile-img">
+        </a>
+
+        <p class="mt-3" id="catText"></p>
+
+        <h5>KKU Student | Year 3</h5>
+
+    </div>
+
+</div>
+
+<!-- Personal Information -->
+<div class="container mt-5">
+    <h2 class="section-title">ประวัติส่วนตัว</h2>
+    <div class="card p-4">
+        <p id="info">
+            เรียนที่ KKU อยู่ชั้นปีที่ 3 เทอม 2 ชอบแมว
+        </p>
+        <div>
+            <button class="btn btn-success" onclick="showInfo()">
+                แสดง / ซ่อนประวัติ
+            </button>
+
+            <button class="btn btn-primary" onclick="greeting()">
+                ทักทาย
+            </button>
+
+            <button class="btn btn-dark" onclick="changeMode()">
+                กลางวัน / กลางคืน
+            </button>
+
+            <button class="btn btn-warning" onclick="changeColor()">
+                เปลี่ยนสีพื้นหลัง
+            </button>
+        </div>
+        <h5 class="mt-4">เวลาปัจจุบัน</h5>
+        <p id="clock"></p>
+    </div>
+</div>
+<!-- Favorite -->
+<div class="container mt-5" id="favorite">
+    <h2 class="section-title">รายการที่ชอบ</h2>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <h3>🐶</h3>
+                <h5>DOG</h5>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <h3>🐱</h3>
+                <h5>CAT</h5>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <h3>🐭</h3>
+                <h5>RAT</h5>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container mt-5">
+    <h2 class="section-title">เครื่องดื่มที่ชอบ</h2>
+    <div class="card p-4">
+        <h5>Ordered List</h5>
+        <ol>
+            <li>Coffee</li>
+            <li>Tea</li>
+            <li>Milk</li>
+        </ol>
+        <h5>Ordered List Start 50</h5>
+        <ol start="50">
+            <li>Coffee</li>
+            <li>Tea</li>
+            <li>Milk</li>
+        </ol>
+        <h5>Unordered List</h5>
+        <ul>
+            <li>Coffee</li>
+            <li>Tea</li>
+            <li>Milk</li>
+        </ul>
+    </div>
+</div>
+<!-- Student Information -->
+<div class="container mt-5" id="student">
+    <h2 class="section-title">ข้อมูลนักศึกษา</h2>
+    <div class="card p-3">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped text-center my-table">
+                <thead class="table-success">
+                    <tr>
+                        <th>ชื่อ</th>
+                        <th>อายุ</th>
+                        <th>ชั้นปี</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Surasin</td>
+                        <td>21</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>Student</td>
+                        <td>20</td>
+                        <td>2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- Google Map -->
+<div class="container mt-5" id="location">
+    <h2 class="section-title">สถานที่ศึกษา KKU</h2>
+    <div class="card p-3">
+        <iframe
+            id="map"
+            src="https://www.google.com/maps?q=Khon%20Kaen%20University&output=embed"
+            loading="lazy"
+            allowfullscreen>
+        </iframe>
+    </div>
+</div>
+<!-- Footer -->
+<footer>
+    <h5>SURASIN WILAIJINDAPORN</h5>
+
+    <p>My Profile Website | Bootstrap 5</p>
+
+    <p>Thank you for visiting my website ❤️</p>
+</footer>
+<!-- JavaScript -->
+<script>
+    // 1. แสดง / ซ่อนประวัติ
+    function showInfo() {
+
+        var info = document.getElementById("info");
+
+        if (info.style.display === "none") {
+            info.style.display = "block";
+        } else {
+            info.style.display = "none";
+        }
+
+    }
+    // 2. ปุ่มทักทาย
+    function greeting() {
+
+        alert("Welcome to my website! ยินดีต้อนรับเข้าสู่เว็บไซต์ของผมครับ");
+
+    }
+    // 3. เปลี่ยนโหมดกลางวัน / กลางคืน
+    function changeMode() {
+
+        document.body.classList.toggle("dark-mode");
+
+    }
+    // 4. เปลี่ยนสีพื้นหลัง
+    var colors = [
+        "#f0f4f8",
+        "#ffe4e1",
+        "#e0ffff",
+        "#fffacd",
+        "#e6e6fa"
+    ];
+    var colorIndex = 0;
+    function changeColor() {
+        document.body.style.backgroundColor = colors[colorIndex];
+        colorIndex++;
+        if (colorIndex >= colors.length) {
+            colorIndex = 0;
+        }
+    }
+    // 5. แสดงเวลาปัจจุบัน
+    function updateClock() {
+        var now = new Date();
+        document.getElementById("clock").innerHTML =
+            now.toLocaleString("th-TH");
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+    // 6. คลิกรูปแมวเพื่อแสดงข้อความ
+    document.querySelector(".profile-img").addEventListener("click", function() {
+        document.getElementById("catText").innerHTML =
+            "🐱 น้องแมวน่ารักมาก! ขอบคุณที่เข้ามาเยี่ยมชมเว็บไซต์";
+    });
+</script>
+
+
+<!-- Bootstrap JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+</html>
